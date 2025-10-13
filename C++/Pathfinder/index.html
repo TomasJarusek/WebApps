@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8">
+		<title>Pathfinder</title>
+		<meta name="description" content="A* based pathfinding in a Constrained Delaunay Triangulation.">
+		<link rel="stylesheet" type="text/css" href="../style.css" charset="utf-8">
+		<link rel="shortcut icon" type="image/x-icon" href="pathfinder_icon.ico"/>
+		<!-- https://onlinepngtools.com/create-transparent-png -->
+		<!-- https://xiconeditor.com -->
+	</head>
+
+	<body>
+		<div class="header">
+			Pathfinder
+		</div>
+		<div class="description">
+			This pathfinder implementation consists of a collection of algorithms that use <a href="../PathfindingMesh/index.html">pathfinding/navigation mesh</a> to find the path shortest straight line path from a startpoint to an endpoint. The main source of information for this implementation was this <a href="https://skatgame.net/mburo/ps/thesis_demyen_2006.pdf">thesis</a>.<br><br>
+			• The core of the search relies on an <a href="https://en.wikipedia.org/wiki/A*_search_algorithm">A*</a> algorithm. It operates on a graph, where the centroids of pathable triangles represent the vertices. These vertices are then connected by an edge only if the corresponding triangles share a pathable edge in the pathfinding mesh. Euclidian distance is used for calculating both the graph edge length and the heuristic. Because the shape of the final straight line path is not known at this point, the edges connecting the centroids can only aproximate the actual distance, which means that the final found path may not neccessarily be optimal. The output of this process is a triangle corridor (a list of connected pathable triangles joined via a pathable edge where the first one contains the start point and the last one contains the end point) in the mesh through which the final straight line path is going to go through. If the corridor is meant for an object with non-zero radius, then the maximum width of an object that can pass through a pathable triangle is checked as well.<br><br>
+			• With the triangle corridor found, the next step is to apply a funnel algorithm (like <a href="https://digestingduck.blogspot.com/2010/03/simple-stupid-funnel-algorithm.html" target="_blank">this one</a>) to find the final straight line path. The overall idea is to simulate a "stretching of a rubber band" from a startpoint to an endpoint. If the radius of the object is zero, then the final path is going to touch the corridor vertices and there are going be sharp turns in between the segments. If the radius of the object is non-zero, then there are going to be arc paths around the vertices and the connections are going to be smooth. The funneling algorithm for the non-zero radius is based on the zero radius version, but is more complicated with more edge cases and special situations to consider.<br><br>
+			• <a href="https://en.wikipedia.org/wiki/Constrained_Delaunay_triangulation" target="_blank">Constrained Delaunay triangulation</a> is used for several reasons. It reduces the number of "slim" triangles in the mesh and speeds up width and other calculations. Also, it guarantees that a found triangle corridor will never pass through a same triangle twice.<br><br>
+		</div>
+
+		<iframe width="1440" height="810" src="https://www.youtube.com/embed/3Ahb5Yv6Cr4?si=_TxKpYiAgTFtde-l" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+
+		<div class="returnToMenu">
+			<a href="../../index_cplusplus.html">Back to main page</a>
+		</div>
+	</body>
+</html>
