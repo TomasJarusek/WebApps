@@ -4,7 +4,7 @@
 	<head>
 		<meta charset="UTF-8">
 		<title>Dynamic pathfinding mesh</title>
-		<meta name="description" content="Triangle mesh with pathable and non-pathable primitives. Any of pair of pathable triangles with common pathable edge satisfies the Delaunay condition.">
+		<meta name="description" content="Triangle mesh consisting of pathable and non-pathable primitives. Any pair of pathable triangles sharing a pathable edge satisfies the Delaunay condition.">
 		<link rel="stylesheet" type="text/css" href="../style.css" charset="utf-8">
 		<link rel="shortcut icon" type="image/x-icon" href="pathfinding_mesh_icon.ico"/>
 		<!-- https://onlinepngtools.com/create-transparent-png -->
@@ -16,24 +16,26 @@
 			Dynamic pathfinding mesh
 		</div>
 		<div class="description">
-			Pathfinding/navigation mesh is a triangle mesh with specific features and functions. This implementation is designed to work in a flat 2D plane.<br><br>
-			• Mesh must be able to accomodate pathable and non-pathable primitives.<br>
+			A pathfinding/navigation mesh is a triangle mesh with specific properties and functionality. This implementation is designed to operate in a 2D plane.<br><br>
+			<div class="highlight">Mesh properties:</div><br>
+			• The mesh must be able to accommodate both pathable and non-pathable primitives.<br>
 				<div class="subDescription">
-					- Vertices are always non-pathable. Pathable vertices can't exist in non-pathable area and in pathable ones they would have no effect other than making the mesh more complex.<br>
-					- Edges are either pathable or non-pathable. Paths can go through pathable edges while non-pathable ones act as walls. Edges always connect to non-pathable vertices.<br>
-					- Triangles are either pathable or non-pathable. Paths can go over pathable triangles and never over non-pathable ones. Non-pathable triangles are always surrounded by non-pathable vertices and edges.<br><br>
+					- Vertices are always non-pathable. Pathable vertices cannot exist in non-pathable areas, and in pathable areas they would serve no purpose other than making the mesh more complex.<br>
+					- Edges can be either pathable or non-pathable. Paths can pass through pathable edges, while non-pathable edges act as walls. Edges always connect two non-pathable vertices.<br>
+					- Triangles can be either pathable or non-pathable. Paths can traverse pathable triangles but never non-pathable ones. Non-pathable triangles are always surrounded by non-pathable vertices and edges.<br><br>
 				</div>
-			• Every single pair of pathable triangles with common pathable edge satisfies a <a href="https://en.wikipedia.org/wiki/Delaunay_triangulation#Algorithms" target="_blank">Delaunay condition</a> which makes the mesh a <a href="https://en.wikipedia.org/wiki/Constrained_Delaunay_triangulation" target="_blank">Constrained Delaunay triangulation</a>. This provides several benefits down the line for the shortest path search.<br><br>
-			• For some applications, a static mesh may be sufficient, but this implementation is expected to be used in a video game setting, so a possibility of a dynamic update is required. If the mesh is changed, it has to be restructured in such a way that the new vertex/edge/polygon is accommodated and all the required properties are kept. Following operations are possible:<br>
+			• Every pair of adjacent pathable triangles sharing a pathable edge satisfies the <a href="https://en.wikipedia.org/wiki/Delaunay_triangulation#Algorithms" target="_blank">Delaunay condition</a> making the mesh a <a href="https://en.wikipedia.org/wiki/Constrained_Delaunay_triangulation" target="_blank">constrained Delaunay triangulation</a>. This provides several benefits for subsequent shortest-path searches.<br><br>
+			<div class="highlight">Dynamic updates:</div><br>
+			• For some applications, a static mesh may be sufficient. However, this implementation is intended for use in a video game, where the ability to update the mesh dynamically is required. Whenever the mesh changes, it must be restructured to accommodate the new vertex, edge, or polygon while preserving all required properties. The following operations are supported:<br>
 			<div class="subDescription">
-				- <i>Insertion of non-pathable vertex.</i><br>
-				- <i>Insertion of non-pathable edge.</i><br>
-				- <i>Insertion of non-pathable polygon.</i> Polygon is defined as a list of non-pathable edges and will be triangulated with non-pathable triangles.<br>
-				- <i>Insertion of pathable polygon.</i> Polygon is defined as a list of edges. After the insertion, the area defined by the polygon is cleared of any non-pathable primitives. This is the only way to remove obstacles.<br><br>
+				- <i>Insertion of a non-pathable vertex.</i><br>
+				- <i>Insertion of a non-pathable edge.</i><br>
+				- <i>Insertion of a non-pathable polygon.</i> A polygon is defined as a list of non-pathable edges and is triangulated using non-pathable triangles.<br>
+				- <i>Insertion of a pathable polygon.</i> A polygon is defined as a list of edges. Upon insertion, all non-pathable primitives within the area defined by the polygon are removed. This is the only operation that allows obstacles to be removed.<br><br>
 			</div>
 		</div>
 
-		<iframe width="1440" height="810" src="https://www.youtube.com/embed/T5B70WgwdNI?si=jhFHnKZZZm09quAU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+		<iframe src="https://www.youtube.com/embed/T5B70WgwdNI?si=jhFHnKZZZm09quAU" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
 
 		<div class="returnToMenu">
 			<a href="../../index_cplusplus.html">Back to main page</a>

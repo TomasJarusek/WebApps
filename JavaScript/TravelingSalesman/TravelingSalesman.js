@@ -1720,6 +1720,3 @@ function Permutation(inputArray)
 		}
 	}
 }
-
-
-

@@ -16,19 +16,19 @@
 			2D k-d tree
 		</div>
 		<div class="description">
-			General information can be found on <a href="https://en.wikipedia.org/wiki/K-d_tree" target="_blank">wikipedia</a>.<br><br>
+			General information can be found on <a href="https://en.wikipedia.org/wiki/K-d_tree" target="_blank">Wikipedia</a>.<br><br>
 			<div class="highlight">Features of my implementation:</div><br>
-				• Tree can be constructed in balanced configuration if all points are known beforehand.<br><br>
-				• Dedicated implementation of point relocation. Relocation is always possible to simulate via deletion and reinsertion of a point. However, such process is quite inefficient. My implementation uses two approaches to speed up the process:<br>
+				• The tree can be constructed in a balanced configuration if all points are known in advance.<br><br>
+				• Dedicated implementation of point relocation. Relocation can always be simulated by deleting and reinserting a point. However, this process is quite inefficient. My implementation uses two approaches to speed up the process:<br>
 					<div class="subDescription">
-						- <i>Memory recycling:</i> k-d tree uses internal structures that have to be allocated/freed when a new point is inserted/deleted. So for relocation, pointers to already allocated memory are stored and reused.<br>
-						- <i>Bottom up searching for a new subtree:</i> When a point is relocated, the new location is usually not far from the original location and this can be exploited. If a point represents a leaf node and is located within its bounding rectangle after relocation, it is only necessary to change its coordinates (tree structure stays the same). If it moved outside the bounding rectangle or is not a leaf node, the new position is most likely going to be in a subtree with the same parent or grandparent. So from the subtree that the point is located in, the relocation function starts moving upwards and in each parent, it checks whether or not the point belongs to the bounding rectangle of that subtree. If it does, then only that subtree has to be restructured.<br><br>
+						- <i>Memory recycling:</i> The k-d tree uses internal data structures that need to be allocated and freed when points are inserted or deleted. During relocation, pointers to already allocated memory are stored and reused.<br>
+						- <i>Bottom-up search for a new subtree:</i> When a point is relocated, its new position is usually close to its original position, and this can be exploited. If the point corresponds to a leaf node and remains within its bounding rectangle after relocation, only its coordinates need to be updated (the tree structure remains unchanged). If the point moves outside its bounding rectangle or is not a leaf node, its new position is most likely to lie within a subtree with the same parent or grandparent. Therefore, the relocation function starts at the subtree containing the point and moves upwards, checking at each parent whether the point lies within the bounding rectangle of that subtree. If it does, only that subtree needs to be restructured.<br><br>
 					</div>
-				• Searching for arbitrary number of nearest neighbours is possible as well as searching for n-th closest neighbour.<br><br>
+				• It is possible to search for any number of nearest neighbours, as well as find the n-th nearest neighbour.<br><br>
 			</div>
 		</div>
 
-		<iframe width="1440" height="810" src="https://www.youtube.com/embed/2V2sGxE6HDw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+		<iframe src="https://www.youtube.com/embed/2V2sGxE6HDw" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 		<div class="returnToMenu">
 			<a href="../../index_cplusplus.html">Back to main page</a>

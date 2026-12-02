@@ -54,9 +54,9 @@ body
 
 iframe
 {
-    display:block;
-    margin-left: auto;
-    margin-right: auto;
+    width: 100%;
+    aspect-ratio: 16/9;
+    border: 0;
 
     margin-bottom: 20px;
 }
