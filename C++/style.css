@@ -54,11 +54,11 @@ body
 
 iframe
 {
-    width: 100%;
-    aspect-ratio: 16/9;
+    display: block;
+    width: 75%;
+    aspect-ratio: 16 / 9;
     border: 0;
-
-    margin-bottom: 20px;
+    margin: 0 auto 20px;
 }
 
 .returnToMenu
