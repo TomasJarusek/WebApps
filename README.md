@@ -1,7 +1,6 @@
 # WebApps
 
-A collection of my JavaScript and C++ projects.
-This repository is hosted at my website https://tomasjarusek.cz/.
+A collection of my JavaScript and C++ projects. This repository is hosted at my website https://tomasjarusek.cz/.
 
 ## Description
 
